@@ -1,0 +1,30 @@
+# Python environments
+venv/
+backend/venv/
+.venv/
+backend/.venv/
+ENV/
+env/
+
+# Environment Variables / Credentials
+.env
+backend/.env
+*.env
+*.local
+
+# Python caches and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
