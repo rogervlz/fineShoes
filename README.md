@@ -15,7 +15,7 @@ Tienda en línea de sneakers — Proyecto Final Programación Web
 
 ## Estructura del proyecto
 ```
-fine-shoes/
+fineShoes/ (Raíz del proyecto)
 ├── database/
 │   ├── schema.sql        ← Crear tablas (ejecutar primero)
 │   └── seed.sql          ← Datos de prueba
@@ -26,21 +26,22 @@ fine-shoes/
 │   ├── schemas/          ← Modelos Pydantic
 │   ├── requirements.txt
 │   └── .env.example
-└── frontend/
-    ├── index.html        ← Catálogo
-    ├── login.html
-    ├── register.html
-    ├── product.html      ← Detalle de producto
-    ├── cart.html
-    ├── checkout.html
-    ├── orders.html       ← Mis pedidos
-    ├── admin/
-    │   ├── dashboard.html
-    │   ├── products.html
-    │   ├── orders.html
-    │   └── reports.html
-    ├── css/styles.css
-    └── js/api.js         ← Cliente centralizado de la API
+├── docs/                 ← Frontend (HTML, CSS, JS)
+│   ├── index.html        ← Catálogo
+│   ├── login.html
+│   ├── register.html
+│   ├── product.html      ← Detalle de producto
+│   ├── cart.html
+│   ├── checkout.html
+│   ├── orders.html       ← Mis pedidos
+│   ├── admin/
+│   │   ├── dashboard.html
+│   │   ├── products.html
+│   │   ├── orders.html
+│   │   └── reports.html
+│   ├── css/styles.css
+│   └── js/api.js         ← Cliente centralizado de la API
+└── index.html            ← Redirección al catálogo (GitHub Pages)
 ```
 
 ---
@@ -50,14 +51,14 @@ fine-shoes/
 ### 1. Base de datos (MySQL)
 ```sql
 -- Conéctate a MySQL y ejecuta en orden:
-source fine-shoes/database/schema.sql
-source fine-shoes/database/seed.sql
+source database/schema.sql
+source database/seed.sql
 ```
 Esto crea la base `fine_shoes` con 8 tablas, marcas, productos y un usuario admin.
 
 ### 2. Backend (FastAPI)
 ```bash
-cd fine-shoes/backend
+cd backend
 
 # Crear entorno virtual (recomendado)
 python -m venv venv
@@ -81,11 +82,12 @@ El servidor queda en: **http://localhost:8000**
 Documentación interactiva: **http://localhost:8000/docs**
 
 ### 3. Frontend
-Abre la carpeta `frontend/` con la extensión **Live Server** de VS Code.
-- Click derecho en `index.html` → "Open with Live Server"
-- La URL será: **http://localhost:5500**
+Abre el proyecto con la extensión **Live Server** de VS Code.
+- Click derecho en `docs/index.html` → "Open with Live Server" (o sobre el `index.html` de la raíz)
+- La URL será: **http://localhost:5500/docs/** o **http://localhost:5500/**
 
 Asegúrate de que `FRONTEND_URL=http://localhost:5500` en tu `.env`.
+
 
 ---
 
